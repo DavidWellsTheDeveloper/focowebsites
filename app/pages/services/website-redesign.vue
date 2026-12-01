@@ -4,9 +4,9 @@ import BaseCard from '~/components/ui/BaseCard.vue'
 import BaseButton from '~/components/ui/BaseButton.vue'
 
 useSeoMeta({
-  title: 'Website Redesign',
+  title: 'Website Redesign in Fort Collins & Northern Colorado',
   description:
-    'Redesign and modernization for sites that are dated, slow, or quietly losing you business.',
+    'Website redesign in Fort Collins and Northern Colorado for sites that are dated, slow, or quietly losing you business.',
 })
 
 definePageMeta({
@@ -64,7 +64,9 @@ const signals = [
                 I audit what's actually working — your rankings, your content, your customers —
                 and keep what earns its keep. Then we modernize the design, tighten the build,
                 and improve the pages that matter most. You end up with a fresh site and a running
-                start, not a restart from zero;
+                start, not a restart from zero. Starting fresh instead? See
+                <NuxtLink to="/services/small-business-websites">small business websites</NuxtLink> and
+                <NuxtLink to="/pricing">pricing</NuxtLink>.
               </p>
             </div>
             <div class="process-teaser__cta" v-scroll-reveal="{ direction: 'right' }">
