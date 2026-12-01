@@ -121,7 +121,7 @@ export default defineNuxtConfig({
         '/work/andrews-accounting',
         '/work/pantry-to-store',
         '/work/davidwellsthedeveloper',
-        '/work/sisterhood-hockey',
+        '/work/stc-address-lookup',
         '/process',
         '/pricing',
         '/about',

@@ -23,6 +23,12 @@ export interface Project {
   accent: string
   /** Path to a preview screenshot shown on the case-study detail page. */
   previewImage: string
+  /**
+   * Pulled from every listing (home, /work, related-work grids) and dropped from
+   * the prerender list, but the entry stays here and `getProject` still resolves
+   * it — flipping this back reactivates the case study with no other changes.
+   */
+  hidden?: boolean
 }
 
 export const projects: Project[] = [
@@ -100,6 +106,32 @@ export const projects: Project[] = [
     previewImage: '/images/previews/davidwellsthedeveloper.webp',
   },
   {
+    slug: 'stc-address-lookup',
+    client: 'Sales Tax Colorado',
+    headline:
+      'A spreadsheet of Colorado addresses in, a filing-ready workbook out — without anyone touching a terminal',
+    year: 2026,
+    services: ['Website build', 'Development support'],
+    tags: ['Internal tool', 'Web app', 'Django', 'Automation'],
+    summary:
+      'An internal lookup tool for Sales Tax Colorado: staff upload a spreadsheet of addresses and get back rates, jurisdictions, coordinates, and the DR 0100 filing code — no terminal, no macro, no waiting on a developer.',
+    challenge:
+      "Colorado's official bulk lookup tool went offline unexpectedly — and it is not coming back. Overnight, Sales Tax Colorado lost the way they had always run the thousands of addresses their long-time clients hand them every filing season. The same projects suddenly took significantly more manual work to complete, right in the middle of their busiest weeks. Bridging that gap — fast, then for good — is what drove this build.",
+    solution:
+      "I started with a quick terminal script that pulled the rates straight from the state's own address-lookup data and got it to them immediately, so the team could get through busy season with something that worked — they loved it. The web application is the refined long-term version: a server-driven web app built for the whole team instead of a developer's terminal. An admin sets up each staff account, and everyone changes their password the first time they sign in. A user uploads an Excel file, picks an effective date, and watches the results fill in live before downloading the finished workbook. Addresses shared between jobs are only looked up once, several people can upload at the same time without overwhelming the state's service. Once it launched, I stayed on — refining it, hosting it, and maintaining it as needed.",
+    results: [
+      'A stopgap script got them through busy season; the web app made the whole team self-sufficient — no Python, no terminal, no macro',
+      'Spreadsheet in, filing-ready workbook out: rates, taxing jurisdictions, coordinates, and the DR 0100 code appended',
+      'It runs in the background with live progress, so a thousand-row upload never freezes the page',
+      "Addresses are looked up once and shared across the team, and uploads are spaced out so the state's service is never overwhelmed",
+      'Accounts are set up by an admin, with a forced password change — users only ever see their own jobs',
+      'Uploaded address data is deleted after download or within seven days; it does not linger on the server',
+      'Launched in time for busy season — and still hosted and maintained by me',
+    ],
+    accent: '#0D9488',
+    previewImage: '/images/previews/stc-address-lookup.webp',
+  },
+  {
     slug: 'sisterhood-hockey',
     client: 'Sisterhood Hockey Experience',
     headline: 'A registration and waiver platform that lets volunteers run a hockey program instead of spreadsheets',
@@ -123,8 +155,12 @@ export const projects: Project[] = [
     liveUrl: 'https://shehockey.focowebsites.com',
     accent: '#0D9488',
     previewImage: '/images/previews/sisterhood-hockey.webp',
+    hidden: true,
   },
 ]
+
+/** Projects surfaced on the site — `hidden` entries stay routable but unlinked. */
+export const visibleProjects = projects.filter((p: Project) => !p.hidden)
 
 export function getProject(slug: string) {
   return projects.find((p) => p.slug === slug)

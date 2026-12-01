@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
-import { getProject, projects, type Project } from '~/data/projects'
+import { getProject, visibleProjects, type Project } from '~/data/projects'
 import { vScrollReveal } from '~/composables/useScrollReveal'
 import BaseCard from '~/components/ui/BaseCard.vue'
 import BaseChip from '~/components/ui/BaseChip.vue'
@@ -27,7 +27,7 @@ const projectData = computed(() => {
   return project.value
 })
 
-const others = computed(() => projects.filter((p: Project) => p.slug !== slug.value).slice(0, 3))
+const others = computed(() => visibleProjects.filter((p: Project) => p.slug !== slug.value).slice(0, 3))
 </script>
 
 <template>

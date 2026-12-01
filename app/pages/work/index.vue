@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import { projects, type Project } from '~/data/projects'
+import { visibleProjects, type Project } from '~/data/projects'
 import { vScrollReveal } from '~/composables/useScrollReveal'
 import BaseCard from '~/components/ui/BaseCard.vue'
 import BaseChip from '~/components/ui/BaseChip.vue'
@@ -16,11 +16,13 @@ definePageMeta({
   breadcrumb: 'Selected Work',
 })
 
-const allTags = computed(() => [...new Set(projects.flatMap((p: Project) => p.tags))])
+const allTags = computed(() => [...new Set(visibleProjects.flatMap((p: Project) => p.tags))])
 const activeTag = ref<string | null>(null)
 
 const visible = computed(() =>
-  activeTag.value ? projects.filter((p: Project) => p.tags.includes(activeTag.value!)) : projects,
+  activeTag.value
+    ? visibleProjects.filter((p: Project) => p.tags.includes(activeTag.value!))
+    : visibleProjects,
 )
 </script>
 

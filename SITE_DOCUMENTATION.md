@@ -57,7 +57,7 @@
 | `/work/andrews-accounting` | Case study: challenge/solution/results + related work |
 | `/work/pantry-to-store` | Case study: challenge/solution/results + related work |
 | `/work/davidwellsthedeveloper` | Case study: challenge/solution/results + related work |
-| `/work/sisterhood-hockey` | Case study: challenge/solution/results + related work |
+| `/work/stc-address-lookup` | Case study: challenge/solution/results + related work |
 | `/404` | Custom error page (wave icon, friendly copy, home/work links) |
 | `/200` | SPA fallback |
 
@@ -179,6 +179,7 @@ interface Project {
   results: string[]         // Bullet-point results
   liveUrl?: string          // Optional live site link
   accent: string            // Hex color for card header bar
+  hidden?: boolean          // Unlinked + not prerendered; still routable if the URL is known
 }
 ```
 
@@ -186,7 +187,10 @@ interface Project {
 1. `andrews-accounting` — Andrews Accounting LLC (2026) — primary: #0F766E
 2. `pantry-to-store` — Pantry To Store (2026) — secondary: #14B8A6
 3. `davidwellsthedeveloper` — David T. Wells (2026) — accent amber: #B45309 (self-directed portfolio build; the amber bar keeps the third card distinct from the two teals and is on-brand)
-4. `sisterhood-hockey` — Sisterhood Hockey Experience (2026) — teal: #0D9488 (custom Django registration, waiver, and roster platform for a Northern Colorado nonprofit; no live URL yet)
+4. `stc-address-lookup` — Sales Tax Colorado (2026) — teal: #0D9488 (internal address-lookup web app, built after the state's public bulk lookup tool went offline permanently: quick terminal script first to get the team through busy season, then the Django web app — .xlsx upload → background job → workbook with CO rates, jurisdictions, coordinates, and the DR 0100 code; Django on Lightsail; preview is a redacted screenshot — usernames and file names blurred)
+
+**Archived (unlinked, not prerendered)**:
+- `sisterhood-hockey` — Sisterhood Hockey Experience (2026) — teal: #0D9488 (Django registration/waiver platform for a Northern Colorado nonprofit; `hidden: true` pulls it from every listing and from the prerender list while keeping the entry and its preview image in place — flip the flag to reactivate)
 
 ### Service
 ```typescript
@@ -433,7 +437,7 @@ HOME
 - Canonical URLs via sitemap + Nuxt SEO
 
 **Reciprocal Links** (a stated SEO requirement, not just a nicety):
-- Outbound: each case study links to the client's live site through `liveUrl`, and every project should ship with one.
+- Outbound: each case study links to the client's live site through `liveUrl`, and every project should ship with one — except `stc-address-lookup`, which omits it on purpose (internal tool behind a login, so the button and the preview link would dead-end).
 - Inbound: a link back to focowebsites.com from each client site. This half has to be requested per project and tracked — see the Content Gaps table.
 
 ---

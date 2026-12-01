@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { projects } from '~/data/projects'
+import { visibleProjects } from '~/data/projects'
 import { services } from '~/data/services'
 import { vScrollReveal } from '~/composables/useScrollReveal'
 import BaseButton from '~/components/ui/BaseButton.vue'
@@ -14,7 +14,7 @@ useSeoMeta({
     'Custom websites that win clients and keep working. Design, build, and ongoing care for businesses around Fort Collins.',
 })
 
-const featured = projects.slice(0, 3)
+const featured = visibleProjects.slice(0, 3)
 
 const processSteps = [
   'Discovery',
